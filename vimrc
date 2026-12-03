@@ -240,7 +240,6 @@ autocmd BufNewFile,BufRead *.ts setlocal filetype=typescript
 " --------------------------------------------------------------------------------
 set number " enable line numbers
 set relativenumber " enable relative number (numbers change based on where the cursor is)
-set undofile " Persistent undo
 set incsearch " search as characters are entered
 set hlsearch " highlight matches
 set guioptions= " Remove scrollbars in macvim
@@ -263,7 +262,6 @@ set clipboard=unnamed " use system clipboard for copy/paste
 set encoding=UTF-8
 set showcmd " display incomplete commands
 set lazyredraw " don't redraw screen during macros
-set ttyfast " trying to improve nvim speed
 set gdefault " assume the /g flag on :s substitutions to replace all matches in a line
 " set termwinsize=20x0 " make term buffer size 20 rows tall
 syntax enable " enable syntax highlighting
@@ -321,8 +319,6 @@ tnoremap <C-l> <C-w>l
 " --------------------------------------------------------------------------------
 " Statusbar
 " --------------------------------------------------------------------------------
-let g:airline_powerline_fonts = 1
-" let g:airline_theme= 'gruvbox'
 
 set laststatus=2 "always display statusbar
 
