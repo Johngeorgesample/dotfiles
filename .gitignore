@@ -8,3 +8,5 @@
 !.pi/agent/themes/
 .pi/agent/themes/*
 !.pi/agent/themes/catppuccin-macchiato.json
+
+.DS_Store
