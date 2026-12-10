@@ -78,6 +78,7 @@ alias glb='git reflog show --pretty=format:"%gs ~ %gd" --date=relative | grep "c
 alias gp='git pull origin `git rev-parse --abbrev-ref HEAD`'
 alias gpo='git push origin'
 alias gpup='git push origin `git rev-parse --abbrev-ref HEAD`'
+alias ggs='gad && gc "commit message skipped" && gpup'
 alias gs='git status'
 alias gsa='git stash --all'
 alias gsl='git stash list'
