@@ -1,10 +1,15 @@
 # Only track explicitly selected Pi settings and themes; never credentials or sessions.
 .pi/agent/*
+!.pi/agent/models.json
 !.pi/agent/settings.json
 !.pi/agent/zsh-with-aliases
 !.pi/agent/extensions/
 .pi/agent/extensions/*
+!.pi/agent/extensions/done-sound.ts
+!.pi/agent/extensions/ready-for-review-triage.ts
 !.pi/agent/extensions/tmux-agent-status.ts
+!.pi/agent/extensions/token-footer.ts
+!.pi/agent/extensions/tuicr-review.ts
 !.pi/agent/themes/
 .pi/agent/themes/*
 !.pi/agent/themes/catppuccin-macchiato.json
