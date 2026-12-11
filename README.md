@@ -26,16 +26,19 @@ The rules target a Logitech MX Master and call `/Users/jg/ideas/bin/toggle-ideas
 To set up Pi on a new machine (from this repo's root):
 
 1. Install Node.js 22.19+ and Pi: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent`.
-2. Back up any existing `~/.pi/agent/settings.json` before replacing it, then copy the tracked configuration:
+2. Back up any existing `~/.pi/agent/settings.json` and `~/.pi/agent/models.json` before replacing them, then copy the tracked configuration:
    ```sh
-   mkdir -p ~/.pi/agent/themes
-   cp .pi/agent/settings.json .pi/agent/zsh-with-aliases ~/.pi/agent/
+   mkdir -p ~/.pi/agent/extensions ~/.pi/agent/themes
+   cp .pi/agent/settings.json .pi/agent/models.json .pi/agent/zsh-with-aliases ~/.pi/agent/
+   cp .pi/agent/extensions/*.ts ~/.pi/agent/extensions/
    cp .pi/agent/themes/catppuccin-macchiato.json ~/.pi/agent/themes/
    ```
 3. Run `pi update --extensions` to install/reconcile the packages declared in `settings.json`.
-4. Start `pi`, run `/login` for your provider, and use `/model` to select an available model if the configured `openai-codex` / `gpt-6-sol` isn't available. Run `/reload` if Pi was already open when you copied the files.
+4. Start `pi`, run `/login` for your provider, and use `/model` to select an available model if the configured `google-vertex` / `gemini-4-neon` isn't available. Run `/reload` if Pi was already open when you copied the files.
 
-This is a partial setup, not a full agent backup: custom skills, MCP servers, global instructions, credentials (`auth.json`), sessions, and caches are not tracked. The `skills` entries in `settings.json` only exclude paths on the original machine; they do not install skills. The shell wrapper starts interactive zsh to load aliases from `~/.zshrc`; it assumes zsh is installed at `/bin/zsh`.
+Tracked extensions include a custom token/cost footer (`token-footer.ts`), terminal bell on completion (`done-sound.ts`), interactive `ready-for-review` triage (`ready-for-review-triage.ts`), tmux status reporting (`tmux-agent-status.ts`), and `/review` via [`tuicr`](https://github.com/agavra/tuicr) (`tuicr-review.ts`).
+
+This is a partial setup, not a full agent backup: custom skills, MCP servers, global instructions, credentials (`auth.json`), sessions, and caches are not tracked. The `skills` entries in `settings.json` only filter paths on the original machine; they do not install skills. The shell wrapper starts interactive zsh to load aliases from `~/.zshrc`; it assumes zsh is installed at `/bin/zsh`.
 
 ## tmux agent status
 
